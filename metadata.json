@@ -1,0 +1,6 @@
+{
+  "name": "Life Builder",
+  "description": "Calm offline-first daily life coach for tasks, notes, projects, habits, finance, and learning in English, French, Arabic (RTL), and Moroccan Darija.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
