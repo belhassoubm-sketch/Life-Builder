@@ -21,12 +21,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-            - name: Generate Debug Keystore
+           
+      - name: Generate Debug Keystore
         run: |
-          mkdir -p ~/.android
           keytool -genkeypair \
             -v \
-            -keystore ~/.android/debug.keystore \
+            -keystore "$GITHUB_WORKSPACE/debug.keystore" \
             -storepass android \
             -alias androiddebugkey \
             -keypass android \
@@ -34,6 +34,13 @@ jobs:
             -keysize 2048 \
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Verify Debug Keystore
+        run: ls -l "$GITHUB_WORKSPACE/debug.keystore"
+
+      - name: Build APK
+        run: chmod +x gradlew && ./gradlew assembleDebug
+
 
       - name: Build APK
         run: chmod +x gradlew && ./gradlew assembleDebug
